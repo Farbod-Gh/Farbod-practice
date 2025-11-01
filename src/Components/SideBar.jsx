@@ -1,22 +1,37 @@
-export default function SideBar({ onTap, projects, onVeiw }) {
+import clsx from "clsx";
+
+export default function SideBar({
+  onProjectSelect,
+  projects,
+  onAddProject,
+  currentProjectId
+}) {
   return (
-    <div className="bg-gray-900 rounded-r-2xl mt-8 fixed items-center left-0 top-0 h-screen w-64 flex flex-col p-4">
+    <div className="bg-gray-900 rounded-r-2xl w-64 items-center flex flex-col p-4">
       <h2 className=" uppercase text-white  mb-6">Your Projects</h2>
       <button
-        onClick={onTap}
+        onClick={onAddProject}
         className="bg-gray-600 text-gray-400 rounded mb-4 px-4 py-2 hover:bg-green-500 hover:text-white"
       >
         + Add projects
       </button>
-      {projects.map((tit, index) => (
+      {projects.map((project, index) => (
         <button
-          onClick={onVeiw}
+          onClick={() => onProjectSelect(project.id)}
           key={index}
-          className="bg-gray-300 text-black rounded text-left px-4 py-2 w-36 mt-2 hover:bg-green-700 hover:text-white"
+          className={clsx(
+            "text-black rounded text-left px-4 py-2 w-36 mt-2 hover:bg-green-700 hover:text-white",
+            currentProjectId === project.id
+              ? "bg-blue-300"
+              : currentProjectId === null
+              ? "bg-gray-300"
+              : "bg-gray-300"
+          )}
         >
-          {tit.title}
+          {project.title}
         </button>
       ))}
     </div>
   );
 }
+// ("bg-gray-300");

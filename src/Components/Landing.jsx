@@ -1,5 +1,6 @@
 import Logo from "../assets/no-projects.png";
-export default function Landing({ onUse }) {
+
+export default function Landing({ onAddProject }) {
   return (
     <section className="flex flex-col  items-center text-center">
       <div className="flex flex-col items-center gap-4">
@@ -15,10 +16,10 @@ export default function Landing({ onUse }) {
           select a project or start with a new one
         </p>
         <button
-          onClick={onUse}
+          onClick={onAddProject}
           className="bg-gray-600 text-black animate-pulse rounded px-4 py-2 hover:bg-green-600 hover:text-white"
         >
-          Creat a new Project
+          Create a new Project
         </button>
       </div>
     </section>

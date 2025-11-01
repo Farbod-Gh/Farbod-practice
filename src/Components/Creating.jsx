@@ -1,20 +1,22 @@
 import { useState } from "react";
 
 export default function Creating({ onCancel, onSave }) {
-  const [projectdata, setProjectData] = useState({
+  const [formData, setFormData] = useState({
     title: "",
     description: "",
-    date: ""
+    date: "",
+    tasks: []
   });
-  function handleProjects(event) {
+  function handleInputChange(event) {
     const { name, value } = event.target;
-    setProjectData((prevs) => ({ ...prevs, [name]: value }));
+    setFormData((state) => ({ ...state, [name]: value }));
   }
   function handleSave() {
-    onSave(projectdata);
+    if (!formData.title) return;
+    onSave(formData);
   }
   return (
-    <section className="ml-[285px] w-[750px] mt-10">
+    <section>
       <div className="flex justify-end gap-2">
         <button
           onClick={onCancel}
@@ -31,13 +33,13 @@ export default function Creating({ onCancel, onSave }) {
       </div>
       <div className="flex flex-col">
         <label htmlFor="" className=" uppercase text-2xl text-gray-800">
-          Tilte
+          Title
         </label>
         <input
           name="title"
-          value={projectdata.title}
+          value={formData.title}
           type="text"
-          onChange={handleProjects}
+          onChange={handleInputChange}
           className="mb-6 bg-gray-200"
         />
         <label htmlFor="" className=" uppercase text-2xl text-gray-800">
@@ -47,15 +49,15 @@ export default function Creating({ onCancel, onSave }) {
           name="description"
           id="description"
           className="mb-6 bg-gray-200 h-20"
-          onChange={handleProjects}
+          onChange={handleInputChange}
         ></textarea>
         <label htmlFor="" className=" uppercase text-2xl text-gray-800">
           Due date
         </label>
         <input
           name="date"
-          value={projectdata.date}
-          onChange={handleProjects}
+          value={formData.date}
+          onChange={handleInputChange}
           type="date"
           className="mb-6 bg-gray-200"
         />
